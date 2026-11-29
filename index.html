@@ -383,14 +383,17 @@ let creatingSet=false;
   const name=$('setName').value.trim();
   if(!name){toast('ใส่ชื่อ Setlist ก่อนครับ');return}
   if(sets.some(st=>String(st.name||'').trim().toLowerCase()===name.toLowerCase())){toast('มีชื่อ Setlist นี้แล้ว');return}
-  if(window.ayoCurrentUid&&!cloudSetsReady){
-   button.disabled=true;
-   const originalLabel=button.textContent;
-   button.textContent='กำลังโหลด Setlist…';
-   toast('กำลังโหลด Setlist จาก Cloud');
-   try{for(let i=0;i<40&&!cloudSetsReady;i++)await new Promise(resolve=>setTimeout(resolve,250))}
-   finally{button.disabled=false;button.textContent=originalLabel}
-   if(!cloudSetsReady){toast('ยังเชื่อมต่อ Setlist Cloud ไม่ได้ กรุณาลองใหม่');return}
+  if(window.ayoCurrentUid){
+   const cloudReady=()=>window.ayoCloudPersist?window.ayoCloudPersist(null):Promise.resolve(false);
+   if(!(await cloudReady())){
+    button.disabled=true;
+    const originalLabel=button.textContent;
+    button.textContent='กำลังโหลด Setlist…';
+    toast('กำลังโหลด Setlist จาก Cloud');
+    try{for(let i=0;i<40&&!(await cloudReady());i++)await new Promise(resolve=>setTimeout(resolve,250))}
+    finally{button.disabled=false;button.textContent=originalLabel}
+    if(!(await cloudReady())){toast('ยังเชื่อมต่อ Setlist Cloud ไม่ได้ กรุณาลองใหม่');return}
+   }
   }
   creatingSet=true;
   button.disabled=true;
