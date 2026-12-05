@@ -94,4 +94,8 @@ Important: this repository currently contains a static HTML/PWA client. The trus
 
 ## Current status
 - `v9-development` branch created from `v8-development`.
-- This document defines the V9 membership implementation contract. It does not claim that the UI or backend has been implemented or deployed.
+- First profile UI stage implemented in `index.html`: profile tab, Firebase Auth display name/email/photo, and display-name editing through Firebase Auth.
+- Service worker cache bumped to `ayo-chords-shell-v16` so the profile screen can be fetched as a new app shell.
+- XP values shown in the profile are clearly marked as initial placeholders; no real XP is awarded yet.
+- Backend/Cloud Functions, Firestore security rules for membership, XP ledger, active-time tracking, automated tests, and device testing remain pending.
+- This is development-only. It has not been deployed to the live app.
