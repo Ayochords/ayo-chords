@@ -64,6 +64,19 @@ body.auth-locked>header,body.auth-locked>main,body.auth-locked>#player,body.auth
 .auth-link{background:none;color:#d7b66b;padding:4px;text-decoration:underline}
 #authMessage{min-height:18px;color:#ffd2a8;font-size:12px;text-align:center;margin-top:8px}
 #logoutBtn{background:#26352b;color:#f4efdf;border:1px solid #405044;padding:8px 11px;font-size:12px}
+.profile-hero{display:flex;align-items:center;gap:15px;padding:18px;background:linear-gradient(135deg,#26382c,#171f1a);border:1px solid #526747;border-radius:18px;margin-bottom:14px}
+.profile-avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#d7b66b;color:#17150e;font-size:25px;font-weight:900;border:3px solid #d7b66b}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-level{display:inline-flex;align-items:center;gap:6px;border:1px solid #9b824c;background:#302b1d;color:#f2d58c;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;margin-top:8px}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-stat{background:#111914;border:1px solid var(--line);border-radius:14px;padding:14px}
+.profile-stat strong{display:block;font-size:22px;color:var(--gold);margin-top:5px}
+.profile-progress{height:9px;background:#344239;border-radius:99px;overflow:hidden;margin:10px 0}
+.profile-progress>div{height:100%;width:0;background:linear-gradient(90deg,#b8944d,#f0d38c);border-radius:99px}
+.profile-note{border:1px dashed #6c603d;background:#211f17;color:#d8c99e;border-radius:13px;padding:12px;font-size:12px;line-height:1.6}
+.profile-edit{display:flex;gap:8px;align-items:center}
+.profile-edit input{flex:1;min-width:0;margin:6px 0}
+@media(max-width:420px){.profile-hero{gap:11px;padding:14px}.profile-avatar{width:58px;height:58px;flex-basis:58px}.profile-edit{align-items:stretch;flex-direction:column}.profile-edit button{width:100%}}
 
 </style>
 
@@ -97,7 +110,13 @@ body.auth-locked>header,body.auth-locked>main,body.auth-locked>#player,body.auth
 <header><div><div class="brand">AYO CHORDS</div><div class="sub">LIVE MUSIC COMPANION</div></div><div class="row" style="align-items:center;gap:8px;flex:0 0 auto"><div class="small" id="count">0 SONGS</div><button id="logoutBtn" type="button">ออกจากระบบ</button></div></header>
 <main>
   <div class="tabs">
-    <button class="tab active" data-tab="library">คลังเพลง</button>    <button class="tab" data-tab="sets">Setlist</button>    <button class="tab" data-tab="add">เพิ่มเพลง</button>  </div>  <section id="library">
+    <button class="tab active" data-tab="library">คลังเพลง</button>    <button class="tab" data-tab="sets">Setlist</button>    <button class="tab" data-tab="add">เพิ่มเพลง</button>    <button class="tab" data-tab="profile">โปรไฟล์</button>  </div>  <section id="profile" class="hidden">
+    <h1>โปรไฟล์สมาชิก</h1><p class="muted">ข้อมูลบัญชี AYO CHORDS ของคุณ</p>
+    <div class="profile-hero"><div class="profile-avatar" id="profileAvatar">A</div><div class="grow"><div class="small">สมาชิก AYO CHORDS</div><h2 id="profileName" style="margin:4px 0 0">สมาชิก AYO</h2><div class="small" id="profileEmail">กำลังโหลดบัญชี…</div><div class="profile-level">★ <span id="profileLevel">สมาชิกใหม่</span></div></div></div>
+    <div class="panel"><h2>คะแนนสะสม</h2><div class="profile-stats"><div class="profile-stat"><span class="small">XP ทั้งหมด</span><strong id="profileXP">0</strong></div><div class="profile-stat"><span class="small">ระดับสมาชิก</span><strong style="font-size:17px" id="profileLevelStat">สมาชิกใหม่</strong></div></div><div class="small" style="margin-top:14px">ความคืบหน้าสู่ระดับ นักดนตรี · 50 XP</div><div class="profile-progress"><div id="profileProgress"></div></div><div class="small" id="profileProgressText">0 / 50 XP</div></div>
+    <div class="panel"><h2>แก้ไขชื่อโปรไฟล์</h2><label for="profileNameInput">ชื่อที่แสดงในแอป</label><div class="profile-edit"><input id="profileNameInput" maxlength="60" placeholder="ชื่อที่ต้องการแสดง"><button id="saveProfileName" type="button">บันทึกชื่อ</button></div><p class="small" style="margin:4px 0 0">ใช้ชื่อเดียวกับโปรไฟล์บัญชี Firebase ที่คุณเข้าสู่ระบบ</p></div>
+    <div class="profile-note">ระบบคะแนนและประวัติการสะสม XP อยู่ระหว่างพัฒนา ตัวเลข 0 XP ในหน้านี้เป็นค่าเริ่มต้น ยังไม่มีการให้คะแนนจริงในขั้นตอนนี้</div>
+  </section>  <section id="library">
     <h1>คลังเพลงของคุณ</h1><p class="muted">ค้นหาเพลง แล้วแตะเพื่อเปิดคอร์ดแบบเต็มจอ</p>
     <div class="searchrow"><input id="search" placeholder="ค้นหาชื่อเพลงหรือศิลปิน…" autocomplete="off"><button id="voiceSearch" class="micbtn" aria-label="ค้นหาด้วยเสียง" title="ค้นหาด้วยเสียง">🎙️</button></div><div class="small" id="voiceHint" style="margin:-6px 0 12px">แตะไมค์แล้วพูดชื่อเพลงเพื่อค้นหา</div><div id="voiceStatus" class="voice-status" role="status" aria-live="polite"><span class="voice-dot"></span><strong id="voiceStatusTitle">กำลังฟังอยู่</strong><span class="small" id="voiceStatusText" style="color:#ffd1cc">พูดชื่อเพลงได้เลย</span><span class="voice-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
     <div class="panel" id="songlist"></div>
@@ -168,8 +187,25 @@ function dedupeSongs(list){const map=new Map();for(const song of list||[]){const
 function localSongMetadata(){return songs.map(({image,...song})=>song)}
 const persist=()=>{try{localStorage.setItem('ayo_songs',JSON.stringify(localSongMetadata()));localStorage.setItem('ayo_sets',JSON.stringify(sets));songs.forEach(song=>{if(song.image)cacheSongImage(song).catch(e=>console.warn('AYO image cache write:',e))});if(window.ayoCloudPersist)window.ayoCloudPersist();return true}catch(e){console.warn('AYO local metadata cache:',e);toast('บันทึกข้อมูลในเครื่องไม่สำเร็จ แต่จะยังบันทึกขึ้น Cloud');return true}};
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
-function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['library','sets','add'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));if(tab==='library')renderSongs();if(tab==='sets')renderSets()}
+function renderProfile(){
+ const user=window.ayoCurrentUser;
+ const name=user&&(user.displayName||((user.email||'').split('@')[0]))||'สมาชิก AYO';
+ $('profileName').textContent=name;
+ $('profileEmail').textContent=user&&user.email?user.email:'บัญชีที่เชื่อมต่อ';
+ $('profileNameInput').value=name;
+ const avatar=$('profileAvatar');avatar.textContent=(name.trim().charAt(0)||'A').toUpperCase();avatar.innerHTML='';
+ if(user&&user.photoURL){const img=document.createElement('img');img.src=user.photoURL;img.alt='รูปโปรไฟล์';img.referrerPolicy='no-referrer';avatar.appendChild(img)}else{avatar.textContent=(name.trim().charAt(0)||'A').toUpperCase()}
+}
+$('saveProfileName').onclick=async()=>{
+ const user=window.ayoCurrentUser,name=$('profileNameInput').value.trim();
+ if(!user){toast('กรุณาเข้าสู่ระบบก่อน');return}
+ if(!name){toast('กรุณากรอกชื่อโปรไฟล์');return}
+ try{await user.updateProfile({displayName:name});window.ayoCurrentUser=user;renderProfile();toast('บันทึกชื่อโปรไฟล์แล้ว')}
+ catch(e){console.error('AYO profile update:',e);toast('บันทึกชื่อไม่สำเร็จ กรุณาลองอีกครั้ง')}
+};
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['library','sets','add','profile'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));if(tab==='library')renderSongs();if(tab==='sets')renderSets();if(tab==='profile')renderProfile()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+window.addEventListener('ayo-auth-changed',renderProfile);
 function renderSongs(){let q=$('search').value.toLowerCase().trim();const uniqueSongs=dedupeSongs(songs);let filtered=uniqueSongs.filter(s=>(s.title+' '+(s.artist||'')).toLowerCase().includes(q)).sort((a,b)=>(Number(b.createdAt||b.id)||0)-(Number(a.createdAt||a.id)||0));$('count').textContent=songs.length+' SONGS';$('songlist').innerHTML=filtered.length?'':'<div class="empty">ยังไม่มีเพลงในคลัง<br>กด “เพิ่มเพลง” เพื่อเริ่มต้น</div>';filtered.forEach(s=>{let wrap=document.createElement('div');wrap.className='song-swipe';let del=document.createElement('button');del.className='song-delete';del.type='button';del.textContent='ลบเพลง';del.setAttribute('aria-label','ลบ '+s.title);del.onclick=e=>{e.stopPropagation();if(!confirm('ลบเพลง “'+s.title+'” ออกจากคลังใช่ไหม?'))return;if(s.owner_uid&&window.ayoCurrentUid&&s.owner_uid!==window.ayoCurrentUid){toast('ลบได้เฉพาะเพลงที่คุณเป็นเจ้าของ');return}songs=songs.filter(x=>x.id!==s.id);sets=sets.map(st=>({...st,ids:st.ids.filter(id=>id!==s.id)}));delete searchCounts[s.id];deleteCachedSongImage(s.id).catch(e=>console.warn('AYO image cache delete:',e));persist();if(window.ayoCloudDeleteSong)window.ayoCloudDeleteSong(s.id);try{localStorage.setItem('ayo_search_counts',JSON.stringify(searchCounts))}catch(e){}renderSongs();renderFrequentSongs();toast('ลบเพลงออกจากคลังแล้ว')};let d=document.createElement('div');d.className='song';d.innerHTML=`<div class="thumb">${s.image?'<img style="width:100%;height:100%;object-fit:cover;border-radius:8px">':'♪'}</div><div class="grow"><div class="songname"></div><div class="artist"></div></div><div class="small">เปิด ›</div>`;d.querySelector('.songname').textContent=s.title;d.querySelector('.artist').textContent=s.artist||'ไม่ระบุศิลปิน';if(s.image)d.querySelector('img').src=s.image;let start=null,moved=false;d.addEventListener('touchstart',e=>{const t=e.touches[0];start={x:t.clientX,y:t.clientY};moved=false},{passive:true});d.addEventListener('touchmove',e=>{if(!start)return;const t=e.touches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){moved=true;if(dx<0)wrap.classList.add('open');else wrap.classList.remove('open')}},{passive:true});d.addEventListener('touchend',()=>{if(moved){setTimeout(()=>{moved=false},80)}start=null},{passive:true});d.onclick=()=>{if(wrap.classList.contains('open')){wrap.classList.remove('open');return}if(moved)return;document.querySelectorAll('.song-swipe.open').forEach(x=>x.classList.remove('open'));openSong(s.id)};wrap.append(del,d);$('songlist').appendChild(wrap)})}
 $('search').addEventListener('input',renderSongs);
 // Voice search: provide immediate feedback, diagnose browser/security limits,
@@ -485,7 +521,7 @@ songs=read('ayo_songs',[]);sets=read('ayo_sets',[]);renderSongs();renderSets();h
   stopSearch=db.collection('users').doc(user.uid).collection('private').doc('search_history').onSnapshot(doc=>{if(activeCloudUid!==user.uid)return;searchCounts=doc.exists&&doc.data().counts?doc.data().counts:{};cloudSearchReady=true;try{localStorage.setItem('ayo_search_counts',JSON.stringify(searchCounts))}catch(e){}renderFrequentSongs()},cloudError);
  }
  window.ayoCloudPersist=()=>{if(auth&&auth.currentUser)return saveCloudSets();return Promise.resolve(null)};window.ayoCloudDeleteSet=deleteCloudSet;window.ayoCloudSaveSong=saveCloudSong;window.ayoCloudDeleteSong=deleteCloudSong;window.ayoCloudSaveSearch=saveCloudSearch;
- try{if(!window.firebase)throw new Error("โหลด Firebase SDK ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>auth.onAuthStateChanged(user=>{if(user){document.body.classList.remove("auth-locked");gate.classList.add("hidden");$("logoutBtn").style.display="inline-block";startCloud(user);}else{stopCloudListeners();window.ayoCurrentUid=null;sets=[];searchCounts={};try{localStorage.setItem('ayo_sets','[]');localStorage.setItem('ayo_search_counts','{}')}catch(e){}renderSets();renderFrequentSongs();document.body.classList.add("auth-locked");gate.classList.remove("hidden");$("logoutBtn").style.display="none";}})).catch(e=>say("ตั้งค่าการเข้าสู่ระบบไม่สำเร็จ: "+e.message));}catch(e){say(e.message);}
+ try{if(!window.firebase)throw new Error("โหลด Firebase SDK ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(()=>auth.onAuthStateChanged(user=>{if(user){window.ayoCurrentUser=user;window.dispatchEvent(new CustomEvent("ayo-auth-changed"));document.body.classList.remove("auth-locked");gate.classList.add("hidden");$("logoutBtn").style.display="inline-block";startCloud(user);}else{window.ayoCurrentUser=null;window.dispatchEvent(new CustomEvent("ayo-auth-changed"));stopCloudListeners();window.ayoCurrentUid=null;sets=[];searchCounts={};try{localStorage.setItem('ayo_sets','[]');localStorage.setItem('ayo_search_counts','{}')}catch(e){}renderSets();renderFrequentSongs();document.body.classList.add("auth-locked");gate.classList.remove("hidden");$("logoutBtn").style.display="none";}})).catch(e=>say("ตั้งค่าการเข้าสู่ระบบไม่สำเร็จ: "+e.message));}catch(e){say(e.message);}
 })();
 </script>
 
