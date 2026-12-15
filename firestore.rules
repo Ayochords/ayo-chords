@@ -6,7 +6,7 @@ service cloud.firestore {
     }
 
     function validOwnedSetlist(data) {
-      return data.keys().hasOnly(['name', 'ids', 'updated_at', 'owner_uid'])
+      return data.keys().hasOnly(['name', 'ids', 'updated_at', 'owner_uid', 'share_token'])
         && data.keys().hasAll(['name', 'ids', 'updated_at', 'owner_uid'])
         && data.name is string
         && data.name.size() >= 1
@@ -15,7 +15,8 @@ service cloud.firestore {
         && data.ids.size() <= 1000
         && data.updated_at is timestamp
         && data.owner_uid is string
-        && data.owner_uid == request.auth.uid;
+        && data.owner_uid == request.auth.uid
+        && (!('share_token' in data) || (data.share_token is string && data.share_token.size() <= 64));
     }
 
     match /users/{userId} {
@@ -70,7 +71,7 @@ service cloud.firestore {
     // Compatibility: signed-in users can still read existing legacy Setlists.
     // New Setlists are owned by their creator; only that owner may edit or delete.
     match /setlists/{setlistId} {
-      allow read: if signedIn();
+      allow read: if signedIn() && resource.data.owner_uid == request.auth.uid;
       allow create: if signedIn()
         && validOwnedSetlist(request.resource.data);
       allow update: if signedIn()
