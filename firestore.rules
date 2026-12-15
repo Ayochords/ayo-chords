@@ -5,15 +5,17 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function validSharedSetlist(data) {
-      return data.keys().hasOnly(['name', 'ids', 'updated_at'])
-        && data.keys().hasAll(['name', 'ids', 'updated_at'])
+    function validOwnedSetlist(data) {
+      return data.keys().hasOnly(['name', 'ids', 'updated_at', 'owner_uid'])
+        && data.keys().hasAll(['name', 'ids', 'updated_at', 'owner_uid'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 120
         && data.ids is list
         && data.ids.size() <= 1000
-        && data.updated_at is timestamp;
+        && data.updated_at is timestamp
+        && data.owner_uid is string
+        && data.owner_uid == request.auth.uid;
     }
 
     match /users/{userId} {
@@ -65,12 +67,18 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Shared Setlists: all signed-in AYO CHORDS users may view, edit, or delete.
+    // Compatibility: signed-in users can still read existing legacy Setlists.
+    // New Setlists are owned by their creator; only that owner may edit or delete.
     match /setlists/{setlistId} {
       allow read: if signedIn();
-      allow create, update: if signedIn()
-        && validSharedSetlist(request.resource.data);
-      allow delete: if signedIn();
+      allow create: if signedIn()
+        && validOwnedSetlist(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.owner_uid == request.auth.uid
+        && request.resource.data.owner_uid == resource.data.owner_uid
+        && validOwnedSetlist(request.resource.data);
+      allow delete: if signedIn()
+        && resource.data.owner_uid == request.auth.uid;
     }
   }
 }
